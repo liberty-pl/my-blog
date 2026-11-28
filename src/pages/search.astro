@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="搜索" description="全文搜索博客文章">
+  <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <h1 class="page-title">搜索</h1>
+  <div id="search"></div>
+  <p id="search-fallback" class="muted" hidden>
+    搜索索引在构建时生成，开发模式下不可用。请运行 <code>pnpm build && pnpm preview</code> 后体验。
+  </p>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var s = document.createElement('script');
+    s.src = '/pagefind/pagefind-ui.js';
+    s.onload = function () {
+      new PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        showImages: false,
+        resetStyles: false,
+        autofocus: true,
+      });
+    };
+    s.onerror = function () {
+      document.getElementById('search-fallback').hidden = false;
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+
+<style is:global>
+  #search {
+    margin-top: 1.5rem;
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: var(--accent);
+    --pagefind-ui-text: var(--text);
+    --pagefind-ui-background: var(--bg);
+    --pagefind-ui-border: var(--border);
+    --pagefind-ui-tag: var(--bg-soft);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-font: var(--font-sans);
+  }
+  #search mark {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+</style>

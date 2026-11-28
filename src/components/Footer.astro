@@ -1,0 +1,37 @@
+---
+import { SITE } from '../config';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <p>
+    © {year} {SITE.author}
+    <span class="sep">·</span>
+    <a href="/rss.xml">RSS</a>
+    <span class="sep">·</span>
+    Powered by <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>
+  </p>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 5rem;
+    padding: 2rem 1.5rem 2.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--text-faint);
+  }
+  p {
+    margin: 0;
+  }
+  a {
+    color: var(--text-muted);
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  .sep {
+    margin: 0 0.4em;
+  }
+</style>

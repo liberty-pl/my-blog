@@ -1,0 +1,72 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<ul class="toc">
+  {
+    headings.map((h) => (
+      <li class={`depth-${h.depth}`}>
+        <a href={`#${h.slug}`}>{h.text}</a>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  // 滚动时高亮当前章节
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const targets = [...new Set(links.map((a) => decodeURIComponent(a.hash.slice(1))))]
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => !!el);
+
+  if (targets.length) {
+    const setActive = (id: string) => {
+      for (const a of links) {
+        a.classList.toggle('active', decodeURIComponent(a.hash.slice(1)) === id);
+      }
+    };
+    const onScroll = () => {
+      let current = targets[0].id;
+      for (const el of targets) {
+        if (el.getBoundingClientRect().top < 120) current = el.id;
+        else break;
+      }
+      setActive(current);
+    };
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+</script>
+
+<style>
+  .toc {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  li {
+    margin: 0.4rem 0;
+  }
+  .depth-3 {
+    padding-left: 1rem;
+  }
+  a {
+    display: block;
+    color: var(--text-faint);
+    transition: color 0.15s;
+  }
+  a:hover {
+    color: var(--text);
+  }
+  a.active {
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import Pagination from '../components/Pagination.astro';
+import { SITE, SOCIAL } from '../config';
+import { getPosts } from '../utils/posts';
+
+const posts = await getPosts();
+const total = Math.max(1, Math.ceil(posts.length / SITE.postsPerPage));
+const list = posts.slice(0, SITE.postsPerPage);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <h1>Hi, 我是 {SITE.author} 👋</h1>
+    <p class="bio">{SITE.bio}</p>
+    <p class="social">
+      {
+        SOCIAL.map((s) => (
+          <a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+            {s.label}
+          </a>
+        ))
+      }
+    </p>
+  </section>
+
+  <h2 class="section-title">最新文章</h2>
+  {list.length ? <PostList posts={list} /> : <p class="muted">还没有文章。</p>}
+  <Pagination current={1} total={total} />
+</BaseLayout>
+
+<style>
+  .hero {
+    margin: 4rem 0 3.5rem;
+  }
+  h1 {
+    font-size: 2rem;
+    margin: 0 0 0.75rem;
+  }
+  .bio {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 1.25rem 0 0;
+    font-size: 0.95rem;
+  }
+  .social a {
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .social a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .section-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin: 0 0 0.25rem;
+  }
+</style>

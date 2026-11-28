@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import Pagination from '../../components/Pagination.astro';
+import { SITE } from '../../config';
+import { getPosts, type Post } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const size = SITE.postsPerPage;
+  const total = Math.ceil(posts.length / size);
+  // 第 1 页由首页负责，这里从第 2 页开始
+  return Array.from({ length: Math.max(0, total - 1) }, (_, i) => {
+    const page = i + 2;
+    return {
+      params: { page: String(page) },
+      props: { list: posts.slice((page - 1) * size, page * size), page, total },
+    };
+  });
+}
+
+interface Props {
+  list: Post[];
+  page: number;
+  total: number;
+}
+
+const { list, page, total } = Astro.props;
+---
+
+<BaseLayout title={`文章 · 第 ${page} 页`}>
+  <h1 class="page-title">文章</h1>
+  <p class="page-desc">第 {page} 页，共 {total} 页</p>
+  <PostList posts={list} />
+  <Pagination current={page} total={total} />
+</BaseLayout>
