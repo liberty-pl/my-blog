@@ -3,7 +3,7 @@
  */
 export const SITE = {
   /** 部署后的正式域名（用于 RSS、sitemap、canonical 链接） */
-  url: 'https://example.com',
+  url: 'https://blog.kazusama.top',
   /** 博客名称 */
   title: '我的博客',
   /** 站点描述（SEO / RSS 使用） */
