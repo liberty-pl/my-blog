@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import Pagination from '../components/Pagination.astro';
+import yuiAvatar from '../assets/yui-avatar.jpg';
 import { SITE, SOCIAL } from '../config';
 import { getPosts } from '../utils/posts';
 
@@ -13,7 +15,18 @@ const list = posts.slice(0, SITE.postsPerPage);
 <BaseLayout>
   <section class="hero">
     <button id="yui-avatar-btn" class="avatar-btn" type="button" title="Fuwa Fuwa Time ♪" aria-label="平泽唯头像，点击飘出音符">
-      <img src="/images/yui-avatar.jpg" alt="平泽唯" width="104" height="104" class="avatar" />
+      <Image
+        src={yuiAvatar}
+        alt="平泽唯"
+        width={104}
+        height={104}
+        densities={[1, 2]}
+        format="webp"
+        quality={82}
+        loading="eager"
+        fetchpriority="high"
+        class="avatar"
+      />
     </button>
 
     <div class="hero-text">

@@ -7,6 +7,9 @@ import { SITE } from './src/config.ts';
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
   site: SITE.url,
+  build: {
+    inlineStylesheets: 'always',
+  },
   integrations: [mdx(), sitemap()],
   markdown: {
     shikiConfig: {

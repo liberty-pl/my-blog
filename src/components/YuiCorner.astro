@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import yuiCorner from '../assets/yui-corner.png';
 ---
 
 <button
@@ -8,7 +10,17 @@
   title="回到顶部 ♪"
   aria-label="呆唯，点击回到顶部"
 >
-  <img src="/images/yui-corner.png" alt="呆唯" width="132" height="131" loading="lazy" />
+  <Image
+    src={yuiCorner}
+    alt="呆唯"
+    width={132}
+    height={131}
+    densities={[1, 2]}
+    format="webp"
+    quality={85}
+    loading="lazy"
+    decoding="async"
+  />
 </button>
 
 <script>
