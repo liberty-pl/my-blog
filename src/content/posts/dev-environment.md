@@ -50,7 +50,7 @@ tags: [macOS, 工具, 效率, 开发环境]
 
 - **自动补全建议**：`zsh-autosuggestions`
 - **命令语法高亮**：`zsh-syntax-highlighting`（必须在 `autosuggestions` 之后加载）
-- **目录智能跳转**：`zoxide 0.10.0`（用 `z` 替代 `cd`）
+- **目录智能跳转**：`zoxide 0.10.0`（通过 `--cmd cd` 直接接管 `cd`，交互式筛选用 `cdi`）
 - **终端提示符**：`Starship 1.27.0`
 - **Node 版本管理**：`NVM`（`~/.nvm`）
 
@@ -73,6 +73,9 @@ alias bs='brew search'
 
 # eza 替代 ls（树状一层展示 + 图标）
 alias ls='eza -T -L 1 --icons'
+
+# zoxide 直接替换 cd（交互式跳转用 cdi）
+eval "$(zoxide init zsh --cmd cd)"
 ```
 
 ### 3. 中文终端环境与 GNU 工具优先
