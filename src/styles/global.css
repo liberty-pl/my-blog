@@ -3,8 +3,8 @@
   --bg: #fcfbf9;
   --bg-soft: #f3f1ed;
   --text: #2a2a2a;
-  --text-muted: #666;
-  --text-faint: #999;
+  --text-muted: #555;
+  --text-faint: #6e6e6e;
   --border: #e7e4de;
   /* 吉太 (Giita) 樱桃红日落色 + 呆唯双黄发夹点缀 */
   --accent: #b84d2c;
@@ -29,8 +29,8 @@
   --bg: #17171a;
   --bg-soft: #212125;
   --text: #e3e3e3;
-  --text-muted: #a3a3a3;
-  --text-faint: #6f6f6f;
+  --text-muted: #a8a8ad;
+  --text-faint: #8e8e93;
   --border: #2d2d32;
   --accent: #ef966e;
   --accent-soft: rgba(239, 150, 110, 0.13);

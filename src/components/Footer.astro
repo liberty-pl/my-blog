@@ -27,9 +27,14 @@ const year = new Date().getFullYear();
   }
   a {
     color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--border);
+    transition: color 0.15s, text-decoration-color 0.15s;
   }
   a:hover {
     color: var(--accent);
+    text-decoration-color: var(--accent);
   }
   .sep {
     margin: 0 0.4em;
