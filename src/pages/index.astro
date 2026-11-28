@@ -12,17 +12,53 @@ const list = posts.slice(0, SITE.postsPerPage);
 
 <BaseLayout>
   <section class="hero">
-    <h1>Hi, 我是 {SITE.author} 👋</h1>
-    <p class="bio">{SITE.bio}</p>
-    <p class="social">
-      {
-        SOCIAL.map((s) => (
-          <a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
-            {s.label}
-          </a>
-        ))
-      }
-    </p>
+    <button id="yui-avatar-btn" class="avatar-btn" type="button" title="Fuwa Fuwa Time ♪" aria-label="平泽唯头像，点击飘出音符">
+      <img src="/images/yui-avatar.jpg" alt="平泽唯" width="104" height="104" class="avatar" />
+    </button>
+
+    <div class="hero-text">
+      <h1>
+        Hi, 我是 {SITE.author}
+        <button id="yui-note-btn" class="note-btn" type="button" title="Fuwa Fuwa Time ♪" aria-label="飘出音符">
+          ♪
+        </button>
+      </h1>
+      <p class="bio">{SITE.bio}</p>
+      <p class="social">
+        {
+          SOCIAL.map((s) => (
+            <a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+              {s.label}
+            </a>
+          ))
+        }
+      </p>
+    </div>
+
+    <!-- 极简线条吉太 (Giita) 水印，宽屏淡显、不抢正文 -->
+    <svg class="giita-art" viewBox="0 0 140 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g transform="rotate(24 72 84)">
+        <!-- 琴头与琴颈 -->
+        <path d="M64 12 L76 12 L75 26 L65 26 Z" />
+        <line x1="67" y1="26" x2="67" y2="76" />
+        <line x1="73" y1="26" x2="73" y2="76" />
+        <!-- Les Paul 琴身轮廓 -->
+        <path d="M66 74 C53 74 44 82 46 93 C47 99 51 103 48 109 C42 118 42 135 55 142 C66 148 80 147 89 140 C99 132 98 117 91 108 C88 103 91 98 93 93 C95 85 90 79 84 82 C81 84 81 89 77 88 C75 87 74 80 74 74" />
+        <!-- 拾音器与琴桥 -->
+        <rect x="63" y="92" width="14" height="7" rx="1.5" />
+        <rect x="63" y="108" width="14" height="7" rx="1.5" />
+        <line x1="63" y1="122" x2="77" y2="122" />
+        <!-- 旋钮 -->
+        <circle cx="81" cy="126" r="1.6" />
+        <circle cx="87" cy="129" r="1.6" />
+        <circle cx="80" cy="133" r="1.6" />
+        <circle cx="86" cy="136" r="1.6" />
+      </g>
+      <!-- 飘起的轻音小音符 -->
+      <path class="art-note" d="M108 38 V22 L120 19 V34" />
+      <circle class="art-note" cx="105" cy="39" r="3" />
+      <circle class="art-note" cx="117" cy="35" r="3" />
+    </svg>
   </section>
 
   <h2 class="section-title">最新文章</h2>
@@ -30,13 +66,82 @@ const list = posts.slice(0, SITE.postsPerPage);
   <Pagination current={1} total={total} />
 </BaseLayout>
 
+<script>
+  const notes = ['♪', '♫', '♩', '♬'];
+  const spawnNote = (target: HTMLElement) => {
+    const rect = target.getBoundingClientRect();
+    const el = document.createElement('span');
+    el.className = 'float-note';
+    el.textContent = notes[Math.floor(Math.random() * notes.length)];
+    el.style.left = `${rect.left + rect.width / 2 + (Math.random() * 24 - 12)}px`;
+    el.style.top = `${rect.top + 6}px`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 950);
+  };
+  document.getElementById('yui-note-btn')?.addEventListener('click', (e) => {
+    spawnNote(e.currentTarget as HTMLElement);
+  });
+  document.getElementById('yui-avatar-btn')?.addEventListener('click', (e) => {
+    spawnNote(e.currentTarget as HTMLElement);
+  });
+</script>
+
 <style>
   .hero {
     margin: 4rem 0 3.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+  .avatar-btn {
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 50%;
+    line-height: 0;
+  }
+  .avatar {
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+  }
+  .avatar-btn:hover .avatar {
+    transform: translateY(-2px) rotate(-2deg);
+    box-shadow: 0 6px 18px var(--yui-gold-soft);
+  }
+  :global([data-theme='dark']) .avatar {
+    filter: brightness(0.92);
+  }
+  .hero-text {
+    flex: 1;
+    min-width: 0;
   }
   h1 {
     font-size: 2rem;
     margin: 0 0 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+  .note-btn {
+    border: none;
+    background: none;
+    padding: 0 0.25rem;
+    font-size: 1.55rem;
+    line-height: 1;
+    color: var(--yui-gold);
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+  .note-btn:hover {
+    color: var(--accent);
+    transform: rotate(-12deg) scale(1.15);
   }
   .bio {
     margin: 0;
@@ -57,7 +162,22 @@ const list = posts.slice(0, SITE.postsPerPage);
   }
   .social a:hover {
     color: var(--accent);
-    border-color: var(--accent);
+    border-color: var(--yui-gold);
+  }
+  .giita-art {
+    width: 118px;
+    height: auto;
+    flex-shrink: 0;
+    color: var(--accent);
+    opacity: 0.2;
+    transition: opacity 0.3s ease, transform 0.4s ease;
+  }
+  .hero:hover .giita-art {
+    opacity: 0.34;
+    transform: translateY(-2px);
+  }
+  .art-note {
+    stroke: var(--yui-gold);
   }
   .section-title {
     font-size: 0.85rem;
@@ -66,5 +186,38 @@ const list = posts.slice(0, SITE.postsPerPage);
     text-transform: uppercase;
     color: var(--text-faint);
     margin: 0 0 0.25rem;
+  }
+  :global(.float-note) {
+    position: fixed;
+    z-index: 99;
+    pointer-events: none;
+    font-size: 1.15rem;
+    color: var(--yui-gold);
+    animation: noteRise 0.95s ease-out forwards;
+  }
+  @keyframes noteRise {
+    0% {
+      opacity: 0.95;
+      transform: translate(-50%, 0) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -42px) rotate(14deg);
+    }
+  }
+  @media (max-width: 600px) {
+    .hero {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+      margin: 2.5rem 0 2.75rem;
+    }
+    .avatar {
+      width: 84px;
+      height: 84px;
+    }
+    .giita-art {
+      display: none;
+    }
   }
 </style>

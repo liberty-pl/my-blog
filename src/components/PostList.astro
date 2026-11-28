@@ -50,8 +50,18 @@ const { posts, showDescription = true } = Astro.props;
     line-height: 1.5;
     transition: color 0.15s;
   }
+  .title::after {
+    content: ' ♪';
+    color: var(--yui-gold);
+    opacity: 0;
+    font-weight: 400;
+    transition: opacity 0.18s ease;
+  }
   .title:hover {
     color: var(--accent);
+  }
+  .title:hover::after {
+    opacity: 1;
   }
   .desc {
     margin: 0.35rem 0 0;

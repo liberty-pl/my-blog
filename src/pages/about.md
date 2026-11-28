@@ -6,10 +6,12 @@ description: 关于我和这个博客
 
 ## 关于我
 
-你好！我是 **你的名字**。
+你好！我是 **Camellia**。
 
-这里可以写一些自我介绍：你的职业、兴趣、正在做的事情、喜欢的书或者工具……
-
+我现在是一名大二学生，在做的事情如下：
+- ICPC/ACM
+- 卷绩点准备保研中
+- 弹点小琴🎸
 ## 关于这个博客
 
 这个博客使用 [Astro](https://astro.build) 构建，主题是自己写的，文章用 Markdown 编写。
@@ -22,7 +24,5 @@ description: 关于我和这个博客
 
 ## 联系我
 
-- GitHub：[@yourname](https://github.com/yourname)
-- Email：you@example.com
-
-> 编辑 `src/pages/about.md` 即可修改本页内容。
+- GitHub：[@liberty-pl](https://github.com/liberty-pl)
+- Email：ptate1849@gmail.com

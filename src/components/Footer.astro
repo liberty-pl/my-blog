@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
     <span class="sep">·</span>
     <a href="/rss.xml">RSS</a>
     <span class="sep">·</span>
-    Powered by <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>
+    <span class="tea" title="放课后茶会 · After School Tea Time">Fuwa Fuwa Time ♪</span>
   </p>
 </footer>
 
@@ -33,5 +33,12 @@ const year = new Date().getFullYear();
   }
   .sep {
     margin: 0 0.4em;
+  }
+  .tea {
+    color: var(--text-faint);
+    transition: color 0.2s;
+  }
+  .tea:hover {
+    color: var(--yui-gold);
   }
 </style>

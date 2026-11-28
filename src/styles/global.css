@@ -6,10 +6,13 @@
   --text-muted: #666;
   --text-faint: #999;
   --border: #e7e4de;
-  --accent: #2c6e8f;
-  --accent-soft: rgba(44, 110, 143, 0.1);
+  /* 吉太 (Giita) 樱桃红日落色 + 呆唯双黄发夹点缀 */
+  --accent: #b84d2c;
+  --accent-soft: rgba(184, 77, 44, 0.09);
+  --yui-gold: #f2bc38;
+  --yui-gold-soft: rgba(242, 188, 56, 0.2);
   --code-bg: #f5f4f1;
-  --selection: rgba(44, 110, 143, 0.18);
+  --selection: rgba(242, 188, 56, 0.28);
 
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', 'Noto Sans CJK SC', Helvetica, Arial, sans-serif;
@@ -29,10 +32,12 @@
   --text-muted: #a3a3a3;
   --text-faint: #6f6f6f;
   --border: #2d2d32;
-  --accent: #7dbad8;
-  --accent-soft: rgba(125, 186, 216, 0.12);
+  --accent: #ef966e;
+  --accent-soft: rgba(239, 150, 110, 0.13);
+  --yui-gold: #f5c956;
+  --yui-gold-soft: rgba(245, 201, 86, 0.18);
   --code-bg: #1e1e22;
-  --selection: rgba(125, 186, 216, 0.25);
+  --selection: rgba(245, 201, 86, 0.25);
   color-scheme: dark;
 }
 
@@ -221,7 +226,7 @@ pre {
   margin: 1.5em 0;
   padding: 0.2em 1.2em;
   color: var(--text-muted);
-  border-left: 3px solid var(--border);
+  border-left: 3px solid var(--yui-gold);
   background: var(--bg-soft);
   border-radius: 0 var(--radius) var(--radius) 0;
 }
